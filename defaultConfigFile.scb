@@ -1,0 +1,37 @@
+
+NAME:open-dash
+NAMEX:
+
+ING:
+  thirdParty;
+
+rootPath:
+  -D ROOT_PATH='%_ROOT' 
+
+raylibPath:
+  %_ROOT\ thirdParty/raylib/src/libraylib.a
+
+debug:
+  -g 
+
+engineFlags: %debug
+  %_LINUX\ %raylibPath -lGL -lm -lrt -lX11
+  %_MACOS\   todo
+  %_WINDOWS\ todo
+
+
+CFLAGS:
+  %flags 
+  %engineSetting 
+
+CXXFLAGS:
+  %flags 
+  %engineSetting 
+  %rootPath
+
+
+DEP:
+  make -j10 -C %_ROOT\ thirdParty/raylib/src
+
+PROG:
+  %engineFlags
