@@ -8,15 +8,15 @@
 
 class Objec {
   public:
-  Objec();
-  ~Objec();
-  
-  bool      solid;
-  Rectangle hitbox;
-  Color     color;
-  float     rotation;
+    Objec();
+    ~Objec();
+    //
+    bool      solid;
+    Rectangle hitbox;
+    Color     color;
+    float     rotation;
   private:
-  
+    float     _angleFlore = 0;
 };
 
 typedef std::vector<Objec>               objecList;
